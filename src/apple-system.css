@@ -1,0 +1,365 @@
+/*
+  apple-system.css — Apple system look for Leonardo's web apps (PWAs).
+  Built from the HIG on 2026-10-19 (skill: ~/.claude/skills/apple-hig).
+
+  Colour values: HIG "Color" page (system colours and greys). The HIG gives no
+  values for semantic colours (background, label, separator), so they are
+  mapped to HIG greys here. Light-mode tinted text uses the HIG increased-
+  contrast blue/red, because the default ones reach only about 3.5:1 on white.
+  Type scale: HIG iOS text styles at the default size (Large), body 17 = 1rem.
+  On iOS Safari, `font: -apple-system-body` sets the root size from the
+  user's text size (Dynamic Type), so every rem scales with it.
+  Not Apple's: the 16 px side margin, the 672 px maximum width, and the glass
+  imitation (translucent background + blur) used on floating bars only.
+*/
+
+/* ---------- Tokens: light ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Backgrounds (grouped style: grey page, white cells) */
+  --bg: #F2F2F7;            /* systemGroupedBackground ≈ Gray6 */
+  --surface: #FFFFFF;       /* secondarySystemGroupedBackground */
+  --surface-2: #F2F2F7;     /* tertiary */
+  --elevated: #FFFFFF;      /* sheets, popovers */
+
+  /* Text */
+  --label: #000000;
+  --label-2: #6C6C70;       /* Gray, increased contrast: 5.2:1 on white, 4.7:1 on --bg */
+  --label-3: #8E8E93;       /* Gray: placeholders and disabled only (3.3:1) */
+  --separator: #C7C7CC;     /* Gray3 */
+  --fill: rgba(120, 120, 128, 0.16);   /* control fills (segmented, fields) */
+  --segment-on: #FFFFFF;    /* selected segment */
+
+  /* Accent and system colours */
+  --accent: #0088FF;        /* Blue: fills, icons, semibold labels */
+  --on-accent: #FFFFFF;     /* semibold/bold only: 3.5:1 (HIG: bold text ≥ 3:1) */
+  --tint-text: #1E6EF4;     /* Blue, increased contrast: regular-weight tinted text on --surface (4.6:1) */
+  --red: #FF383C;
+  --red-text: #E9152D;      /* 4.6:1 on white */
+  --orange: #FF8D28;
+  --yellow: #FFCC00;
+  --green: #34C759;
+  --mint: #00C8B3;
+  --teal: #00C3D0;
+  --cyan: #00C0E8;
+  --indigo: #6155F5;
+  --purple: #CB30E0;
+  --pink: #FF2D55;
+  --brown: #AC7F5E;
+  --gray: #8E8E93;
+
+  /* Chart series (system colours; validate with the dataviz skill) */
+  --s1: var(--accent); --s2: var(--orange); --s3: var(--green); --s4: var(--indigo);
+  --s5: var(--pink); --s6: var(--teal); --s7: var(--purple); --s8: var(--brown);
+
+  /* Bars (glass imitation) */
+  --bar-bg: rgba(255, 255, 255, 0.72);
+  --bar-border: rgba(0, 0, 0, 0.08);
+  --bar-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+  /* Metrics */
+  --target: 44px;           /* HIG minimum hit area, iOS */
+  --margin: 16px;           /* our choice */
+  --content-max: 672px;     /* our choice */
+  --radius-cell: 12px;      /* our choice; Apple gives no corner radius */
+  --radius-control: 10px;
+
+  --font: -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- Tokens: dark ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;            /* base background */
+    --surface: #1C1C1E;       /* Gray6 dark */
+    --surface-2: #2C2C2E;     /* Gray5 dark */
+    --elevated: #1C1C1E;
+    --label: #FFFFFF;
+    --label-2: #8E8E93;       /* 5.2:1 on --surface */
+    --label-3: #636366;
+    --separator: #38383A;
+    --fill: rgba(120, 120, 128, 0.32);
+    --segment-on: #636366;    /* Gray2 dark */
+    --accent: #0091FF;
+    --tint-text: #0091FF;     /* 5.3:1 on --surface */
+    --red: #FF4245; --red-text: #FF4245;
+    --orange: #FF9230; --yellow: #FFD600; --green: #30D158; --mint: #00DAC3;
+    --teal: #00D2E0; --cyan: #3CD3FE; --indigo: #6D7CFF; --purple: #DB34F2;
+    --pink: #FF375F; --brown: #B78A66;
+    --bar-bg: rgba(30, 30, 32, 0.72);
+    --bar-border: rgba(255, 255, 255, 0.10);
+    --bar-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
+}
+/* data-theme forces an appearance for TESTING only. The HIG says: follow the
+   system setting, no appearance switch inside the app. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #1C1C1E; --surface-2: #2C2C2E; --elevated: #1C1C1E;
+  --label: #FFFFFF; --label-2: #8E8E93; --label-3: #636366; --separator: #38383A;
+  --fill: rgba(120, 120, 128, 0.32); --segment-on: #636366;
+  --accent: #0091FF; --tint-text: #0091FF; --red: #FF4245; --red-text: #FF4245;
+  --orange: #FF9230; --yellow: #FFD600; --green: #30D158; --mint: #00DAC3;
+  --teal: #00D2E0; --cyan: #3CD3FE; --indigo: #6D7CFF; --purple: #DB34F2;
+  --pink: #FF375F; --brown: #B78A66;
+  --bar-bg: rgba(30, 30, 32, 0.72); --bar-border: rgba(255, 255, 255, 0.10);
+  --bar-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Increase Contrast (HIG increased-contrast values) ---------- */
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) {
+    --label-2: #3C3C43; --label-3: #6C6C70; --separator: #8E8E93;
+    --accent: #1E6EF4; --tint-text: #1E6EF4; --red: #E9152D; --red-text: #E9152D;
+    --green: #008932; --orange: #C55300; --bar-bg: #FFFFFF;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --label-2: #AEAEB2; --label-3: #7C7C80; --separator: #545456;
+    --accent: #5CB8FF; --tint-text: #5CB8FF; --red: #FF6165; --red-text: #FF6165;
+    --green: #4AD968; --orange: #FFA056; --bar-bg: #1C1C1E;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-family: var(--font);
+  font-size: 17px;                      /* Body, default size */
+  line-height: 1.294;                   /* 22/17 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@supports (font: -apple-system-body) {
+  html { font: -apple-system-body; }    /* Dynamic Type on iOS Safari */
+}
+body {
+  margin: 0;
+  background: var(--bg);                /* Safari 26 tints its bars from this */
+  color: var(--label);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Text styles (HIG iOS, Large) ---------- */
+.large-title { font-size: 2rem;     line-height: 1.206; font-weight: 700; margin: 0; }  /* 34/41 bold (emphasized) */
+.title-1     { font-size: 1.647rem; line-height: 1.214; font-weight: 400; margin: 0; }  /* 28/34 */
+.title-2     { font-size: 1.294rem; line-height: 1.273; font-weight: 400; margin: 0; }  /* 22/28 */
+.title-3     { font-size: 1.176rem; line-height: 1.25;  font-weight: 400; margin: 0; }  /* 20/25 */
+.headline    { font-size: 1rem;     line-height: 1.294; font-weight: 600; }             /* 17/22 semibold */
+.body        { font-size: 1rem;     line-height: 1.294; }                               /* 17/22 */
+.callout     { font-size: 0.941rem; line-height: 1.313; }                               /* 16/21 */
+.subheadline { font-size: 0.882rem; line-height: 1.333; }                               /* 15/20 */
+.footnote    { font-size: 0.765rem; line-height: 1.385; }                               /* 13/18 */
+.caption-1   { font-size: 0.706rem; line-height: 1.333; }                               /* 12/16 */
+.caption-2   { font-size: max(11px, 0.647rem); line-height: 1.182; }                    /* 11/13: the minimum */
+.secondary   { color: var(--label-2); }
+.numeric     { font-variant-numeric: tabular-nums; }
+
+/* ---------- Page structure ---------- */
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--margin) calc(96px + env(safe-area-inset-bottom));   /* room for the tab bar */
+}
+
+/* Navigation bar: transparent at the top, glass once content scrolls under it */
+.nav-bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: calc(var(--target) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--margin) 0;
+  transition: background-color .2s, box-shadow .2s;
+}
+.nav-bar .nav-title {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-weight: 600; opacity: 0; transition: opacity .2s;
+  max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.nav-bar.scrolled {                     /* scroll-edge effect */
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0.5px 0 var(--bar-border);
+}
+.nav-bar.scrolled .nav-title { opacity: 1; }
+.large-title-wrap { max-width: var(--content-max); margin: 0 auto; padding: 4px var(--margin) 8px; }
+
+/* Tab bar: floating capsule at the bottom (iOS 26+ style) */
+.tab-bar {
+  position: fixed; z-index: 10;
+  left: 50%; transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex; gap: 4px; padding: 4px;
+  border-radius: 999px;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 0.5px solid var(--bar-border);
+  box-shadow: var(--bar-shadow);
+}
+.tab-bar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-width: 72px; min-height: 52px; padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--label); text-decoration: none;
+  font-size: max(11px, 0.647rem); font-weight: 600;   /* 11 px: the HIG minimum text size */
+}
+.tab-bar a svg { width: 24px; height: 24px; }
+.tab-bar a[aria-current="page"] { color: var(--tint-text); background: var(--fill); }
+
+/* ---------- Lists (inset grouped) ---------- */
+.section { margin: 24px 0 0; }
+.section-header {
+  margin: 0 0 6px; padding: 0 var(--margin);
+  font-size: 0.765rem; color: var(--label-2); text-transform: uppercase; letter-spacing: 0;
+}
+.section-footer { margin: 6px 0 0; padding: 0 var(--margin); font-size: 0.765rem; color: var(--label-2); }
+.list {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--surface); border-radius: var(--radius-cell); overflow: hidden;
+}
+.row {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: var(--target);
+  padding: 11px var(--margin);
+  color: var(--label); text-decoration: none;
+}
+.list > li { position: relative; }
+.list > li + li::before {                 /* inset separator */
+  content: ""; position: absolute; top: 0; right: 0; left: var(--margin); z-index: 1;
+  border-top: 0.5px solid var(--separator);
+}
+.row .row-title { flex: 1; min-width: 0; }
+.row .row-value { color: var(--label-2); }
+a.row:active, button.row:active { background: var(--fill); }
+.row.chevron::after {                     /* disclosure indicator: "go deeper" */
+  content: ""; width: 8px; height: 8px; margin-left: 4px; flex: none;
+  border-right: 2px solid var(--label-3); border-top: 2px solid var(--label-3);
+  transform: rotate(45deg);
+}
+button.row { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+.row.tinted { color: var(--tint-text); }
+.row.destructive { color: var(--red-text); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--target); min-width: var(--target);
+  padding: 0 20px; border: 0; border-radius: 999px;
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn-prominent { background: var(--accent); color: var(--on-accent); }      /* 1–2 per view at most */
+.btn-gray      { background: var(--fill); color: var(--tint-text); }
+.btn-plain     { background: none; color: var(--tint-text); font-weight: 400; padding: 0 8px; }
+.btn-destructive { background: var(--fill); color: var(--red-text); }
+.btn-block     { display: flex; width: 100%; }
+.btn:active    { filter: brightness(0.9); }                                  /* visible pressed state */
+.btn:disabled  { opacity: 0.4; cursor: default; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--target); height: var(--target); border: 0; border-radius: 999px;
+  background: none; color: var(--label); cursor: pointer;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+/* Buttons in the navigation bar: monochrome glass capsules (iOS 26 toolbars).
+   The one primary action (Done, Save) uses .btn-prominent instead. */
+.bar-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--target); min-height: var(--target); padding: 0 14px;
+  border: 0.5px solid var(--bar-border); border-radius: 999px;
+  background: var(--bar-bg); color: var(--label);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08); cursor: pointer;
+}
+.bar-btn svg { width: 22px; height: 22px; }
+.bar-btn.icon { padding: 0; }
+
+/* ---------- Switch (in list rows only, on iOS) ---------- */
+.switch { position: relative; width: 51px; height: 31px; flex: none; }
+.switch input {
+  appearance: none; -webkit-appearance: none; margin: 0;
+  position: absolute; inset: -7px -4px;   /* hit area ≥ 44 px tall */
+  cursor: pointer; z-index: 1; background: none;
+}
+.switch .track {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: var(--fill); transition: background-color .2s;
+}
+.switch .track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 27px; height: 27px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+.switch input:checked + .track { background: var(--green); }
+.switch input:checked + .track::after { transform: translateX(20px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Segmented control (≤ 5 segments on iPhone) ---------- */
+.segmented {
+  display: flex; padding: 2px; gap: 2px;
+  background: var(--fill); border-radius: 999px;
+}
+.segmented button {
+  flex: 1 1 0; min-height: var(--target); border: 0; border-radius: 999px;
+  background: none; color: var(--label); font-size: 0.882rem; font-weight: 500; cursor: pointer;
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--segment-on); box-shadow: 0 1px 4px rgba(0,0,0,.12); font-weight: 600;
+}
+
+/* ---------- Text fields ---------- */
+.field { display: block; }
+.field-label { display: block; margin: 0 0 6px; padding: 0 var(--margin); font-size: 0.765rem; color: var(--label-2); }
+.text-field {
+  width: 100%; min-height: var(--target);
+  padding: 10px 14px; border: 0; border-radius: var(--radius-cell);
+  background: var(--surface); color: var(--label);
+}
+.text-field::placeholder { color: var(--label-3); }
+.field-error { margin: 6px 0 0; padding: 0 var(--margin); font-size: 0.765rem; color: var(--red-text); }
+
+/* ---------- Status, loading, empty ---------- */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--red); color: #FFFFFF; font-size: 0.706rem; font-weight: 600;
+}
+.spinner {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2.5px solid var(--fill); border-top-color: var(--label-2);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.placeholder-block { background: var(--fill); border-radius: 6px; color: transparent; }
+.empty-state { padding: 48px var(--margin); text-align: center; color: var(--label-2); }
+
+/* ---------- Cards for dashboards ---------- */
+.card { background: var(--surface); border-radius: var(--radius-cell); padding: 14px var(--margin); }
+.card + .card { margin-top: 12px; }
+.metric { font-size: 1.647rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Accessibility settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .spinner { animation: none; border-top-color: var(--label-3); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-bar.scrolled, .tab-bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+}
+
+/* iPad and wider: tab bar labels beside icons (regular width) */
+@media (min-width: 768px) {
+  .tab-bar a { flex-direction: row; gap: 6px; font-size: 0.882rem; min-height: 44px; padding: 0 16px; }
+}

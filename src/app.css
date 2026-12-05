@@ -1,0 +1,150 @@
+/* app.css — aggiunte specifiche della guida Vietnam sopra apple-system.css */
+
+.nav-spacer { width: var(--target); }
+.nav-bar { pointer-events: none; }
+.nav-bar > * { pointer-events: auto; }
+
+/* Cinque sezioni: tab più strette per stare in 375 px */
+.tab-bar a { min-width: 62px; padding: 4px 6px; }
+@media (min-width: 768px) { .tab-bar a { padding: 0 14px; } }
+
+.stack > * + * { margin-top: 12px; }
+.muted { color: var(--label-2); }
+.row-sub { display: block; font-size: 0.882rem; color: var(--label-2); margin-top: 2px; }
+.row-main { flex: 1; min-width: 0; }
+.row-lead {
+  flex: none; min-width: 52px;
+  font-size: 0.882rem; font-weight: 600; color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+.row.top { align-items: flex-start; }
+a.inline-link { color: var(--tint-text); text-decoration: none; }
+a.inline-link:active { opacity: .6; }
+
+/* Card della tappa e del volo */
+.card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.card .headline { margin: 2px 0; }
+.card .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.card .actions .btn { font-size: 0.882rem; }
+.pill {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--fill); color: var(--label-2);
+  font-size: 0.765rem; font-weight: 600;
+}
+.pill.warn { color: var(--label); background: color-mix(in srgb, var(--orange) 28%, transparent); }
+
+/* Spunta "fatto": cerchio 24 px dentro un'area di 44 px */
+.check {
+  flex: none; position: relative; width: var(--target); height: var(--target);
+  margin: -10px -8px -10px -12px;
+  border: 0; background: none; cursor: pointer; color: var(--label-3);
+}
+.check::before {
+  content: ""; position: absolute; left: 10px; top: 10px; width: 24px; height: 24px;
+  border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box;
+}
+.check[aria-pressed="true"] { color: var(--green); }
+.check[aria-pressed="true"]::before { background: var(--green); }
+.check[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 18px; top: 15px; width: 6px; height: 11px;
+  border: solid #FFFFFF; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.done .row-main > .body-text { color: var(--label-2); text-decoration: line-through; }
+
+/* Meteo */
+.wx-now { display: flex; align-items: center; gap: 12px; }
+.wx-icon { font-size: 2rem; line-height: 1; }
+.wx-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-top: 12px; }
+.wx-day { text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--surface-2); }
+.wx-day.trip { outline: 2px solid var(--accent); outline-offset: -2px; }
+.wx-day .wx-icon { font-size: 1.4rem; margin: 2px 0; }
+
+/* Countdown */
+.countdown { font-size: 3rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* Mappa */
+.map-wrap { margin: 0 calc(-1 * var(--margin)); }
+#map { height: 58dvh; min-height: 320px; background: var(--surface-2); }
+.map-tools { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; }
+.select {
+  flex: 1; min-height: var(--target); padding: 0 14px; border: 0; border-radius: var(--radius-cell);
+  background: var(--surface); color: var(--label); appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--label-2) 50%), linear-gradient(135deg, var(--label-2) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.leaflet-container { font: inherit; }
+.leaflet-popup-content { margin: 12px 14px; font-size: 0.941rem; }
+.leaflet-popup-content a { color: var(--tint-text); }
+.popup-links { display: flex; gap: 14px; margin-top: 6px; }
+.popup-links a { display: inline-block; min-height: 32px; line-height: 32px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; font-size: 0.765rem; color: var(--label-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Convertitore */
+.conv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.conv .text-field { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+/* Area di tocco ≥ 44 px per i link ai luoghi e i controlli della mappa */
+a.row-sub.inline-link { padding: 13px 0; margin: -11px 0 -13px; }
+#map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+.popup-links a { min-height: 44px; line-height: 44px; }
+#map .leaflet-control-attribution { background: rgba(255,255,255,.92); color: #3C3C43; }
+#map .leaflet-control-attribution a { color: #1A5FD0; }
+
+/* ===== Carattere vietnamita: tavolozza "Giada e risaie" =====
+   Sostituisce i token dello starter (stessi selettori, quindi vincono perché vengono dopo).
+   Contrasti verificati: accento su bianco 6,4:1, su fondo 5,7:1; testo secondario 5,0:1. */
+:root {
+  --bg: #EEF3EC; --surface: #FFFFFF; --surface-2: #F3F7F1; --elevated: #FFFFFF;
+  --label: #0F1A14; --label-2: #5D6B63; --label-3: #8A988F; --separator: #CFDACB;
+  --fill: rgba(30, 107, 82, 0.12); --segment-on: #FFFFFF;
+  --accent: #1E6B52; --tint-text: #1E6B52; --on-accent: #FFFFFF;
+  --red: #C8402F; --red-text: #B3261E;
+  --bar-bg: rgba(250, 252, 248, 0.78); --bar-border: rgba(30, 60, 45, 0.10);
+  /* scena della testata */
+  --sc1: #D7E6D0; --sc2: #B4D1A9; --sc3: #86B07E; --water: #D3E6E1; --ink: #3E5A4B;
+  --lan1: #C8402F; --lan2: #E0A93A; --lan3: #D9663A; --sun: #E0A93A;
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1A15; --surface: #16261F; --surface-2: #1F332A; --elevated: #16261F;
+    --label: #EEF5F0; --label-2: #9AADA3; --label-3: #6E8278; --separator: #2B4136;
+    --fill: rgba(111, 203, 164, 0.16); --segment-on: #2F4A3D;
+    --accent: #5FBF98; --tint-text: #6FCBA4; --on-accent: #06140E;
+    --red: #FF6B5E; --red-text: #FF6B5E;
+    --bar-bg: rgba(22, 38, 31, 0.78); --bar-border: rgba(255, 255, 255, 0.08);
+    --sc1: #183026; --sc2: #1F3D30; --sc3: #2A5440; --water: #15302A; --ink: #7FA893;
+    --lan1: #E2553F; --lan2: #F0B94A; --lan3: #E87A4A; --sun: #F0B94A;
+  }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) { --accent: #134A38; --tint-text: #134A38; --label-2: #3E4A43; --separator: #8A988F; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --accent: #8FDDBB; --tint-text: #8FDDBB; --label-2: #BFD0C6; }
+}
+
+/* Testata illustrata: a tutta larghezza, sotto la barra di navigazione trasparente.
+   In alto il cielo è il colore di fondo, così Safari non tinge le barre con toni medi. */
+.hero {
+  height: calc(118px + env(safe-area-inset-top));
+  margin-top: calc(-1 * (var(--target) + env(safe-area-inset-top)));
+  background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 80%, var(--sc1)));
+  overflow: hidden;
+}
+.hero svg { width: 100%; height: 100%; display: block; }
+.large-title-wrap { padding-top: 10px; }
+.vi-sub {
+  margin: 0 0 2px; font-size: 0.882rem; font-weight: 600;
+  color: var(--tint-text); letter-spacing: 0.01em;
+}
+.vi-name { font-family: var(--serif); font-style: italic; color: var(--tint-text); font-size: 0.941rem; margin-top: -2px; }
+
+/* Titoli con grazie (carattere di sistema, nessun font caricato) */
+.large-title, .title-2, .nav-bar .nav-title, .countdown { font-family: var(--serif); }
+.large-title { font-weight: 700; letter-spacing: -0.01em; }
+.section-header { color: var(--tint-text); font-weight: 600; letter-spacing: 0.04em; }
+.pill { background: var(--fill); color: var(--tint-text); }

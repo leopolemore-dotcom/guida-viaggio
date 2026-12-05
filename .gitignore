@@ -1,0 +1,10 @@
+# Dati del viaggio e segreti: mai nel repository pubblico
+.env
+config.local.json
+dati/
+build/
+node_modules/
+.DS_Store
+# Note di lavoro locali (contengono link a documenti privati)
+HANDOVER.md
+.claude/

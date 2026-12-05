@@ -1,0 +1,12 @@
+{
+  "name": "guida-vietnam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node strumenti/build.mjs",
+    "serve": "npx --yes serve docs -l 8791"
+  },
+  "devDependencies": {
+    "staticrypt": "^3.5.4"
+  }
+}
