@@ -411,6 +411,16 @@
     return leafletP;
   }
 
+  var GUIDA = [
+    ['Semafori', 'Fermati col giallo e col rosso. Col rosso non si svolta a destra, salvo freccia verde. Multa fino a circa 1.000 USD.'],
+    ['Velocità', 'In città 50 km/h, salvo cartelli diversi. In autostrada ci sono limiti minimi e massimi: usa il cruise control. Multe da 50 a 760 USD in base all’eccesso.'],
+    ['Caselli', 'Rallenta: il limite è sul cartello a destra. La polizia ferma spesso gli stranieri in questi punti.'],
+    ['Alcol', 'Tolleranza zero: niente alcol se guidi. Multa fino a circa 2.000 USD.'],
+    ['Frecce', 'Usale sempre quando entri o esci da autostrade e statali, quando sorpassi e quando cambi corsia (multa circa 200 USD).'],
+    ['Corsie', 'Non attraversare le linee continue. Sulle tratteggiate puoi sorpassare se è sicuro, poi rientra nella tua corsia. Rispetta i cartelli delle corsie per auto e di quelle riservate ai bus.'],
+    ['Incroci e strisce', 'Ai cartelli di incrocio o passaggio pedonale rallenta: moto e pedoni arrivano da ogni lato. Negli incroci a griglia (Hanoi) svolta a destra solo con la freccia verde.'],
+    ['Orari', 'Il noleggiatore consiglia di guidare solo tra le 6 e le 18, anche per poter ricevere assistenza.']
+  ];
   function vistaInfo() {
     setTitolo('Info'); setTesta(idOggi(), 'Thông tin');
     var h = '<section class="section" style="margin-top:0"><h2 class="section-header">Cambio euro – dong</h2><div class="card">' +
@@ -426,6 +436,11 @@
           : '<li class="row top">' + inner + '</li>';
       }).join('') + '</ul></section>';
     });
+    h += '<section class="section"><h2 class="section-header">Guidare in Vietnam</h2><ul class="list">' + GUIDA.map(function (r) {
+      return '<li class="row top"><span class="row-main">' + esc(r[0]) + '<span class="row-sub">' + esc(r[1]) + '</span></span></li>';
+    }).join('') +
+      '<li><a class="row chevron" href="https://carforrenthanoi.jimdofree.com/self-drive-service/vietnam-traffic-signs/" target="_blank" rel="noopener"><span class="row-main">Guida completa con le foto dei cartelli<span class="row-sub">Car For Rent Hanoi · in inglese · serve la rete</span></span></a></li>' +
+      '</ul><p class="section-footer">Riassunto della guida del noleggiatore. Le multe sono sue stime in dollari, non verificate sulle norme ufficiali.</p></section>';
     h += '<section class="section"><h2 class="section-header">Voli</h2><div class="stack">' + D.voli.map(cardVolo).join('') + '</div></section>';
     var perTappa = {};
     (D.eventi || []).forEach(function (e) { var k = e.tappa ? nomeTappa(e.tappa) : 'Tutto il Vietnam'; (perTappa[k] = perTappa[k] || []).push(e); });
